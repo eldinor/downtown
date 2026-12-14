@@ -1,9 +1,25 @@
 # Downtown Shader Lab
 
-An interactive Babylon.js 9.18.0 test scene for the Downtown City MegaKit. It
+Assets: [Downtown City MegaKit by Quaternius](https://quaternius.com/packs/downtowncitymegakit.html).
+
+An interactive Babylon.js 9.39.0 test scene for the Downtown City MegaKit. It
 validates view-dependent window interiors, authored material wear, and
 post-rain PBR reflections before the same systems are used to assemble a
 configuration-driven 3×3 city center.
+
+Fake HDRI interiors give flat window surfaces the illusion of rooms with depth.
+The shader traces the camera's view ray into a virtual box and samples an HDR
+room cubemap, creating parallax as you move past each window without adding
+interior geometry. Room dimensions, orientation, and brightness are adjustable.
+
+This creates the illusion of occupied buildings, adds depth to city streets, and makes night scenes much more believable — all without the performance cost of actual interior geometry, lighting, and furniture.
+
+Wetness and wear layer weathering onto the existing PBR materials. Vertex colors
+control where each effect appears: inverted red (`1 - R`) masks wear, while
+inverted green (`1 - G`) masks wetness. Wear adds color variation, roughness,
+and damage normals; wetness darkens surfaces and lowers roughness for stronger
+reflections. Procedural patterns add variation and puddles, with shared controls
+to adjust the effects across the scene.
 
 ## Run locally
 
@@ -12,10 +28,36 @@ npm install
 npm run dev
 ```
 
-The dev and production build commands run the asset-preparation step
-automatically. The full vendor archive remains untouched under
-`source-assets/megakit`; only the runtime subset is generated under
-`public/assets/megakit`.
+## Building builder
+
+Open [builder.html](builder.html) through the running app to assemble a building
+from the pack's reusable facade modules. Choose ground-floor walls, windows,
+shopfronts, and entrances, then customize the upper-floor pattern, facade
+material, and floor count. Presets provide starting layouts, and the 3D preview
+updates as you edit. Drag to orbit the building and use the mouse wheel to zoom.
+
+## Asset preparation
+
+`scripts/prepare-assets.mjs` runs automatically before development and production
+builds, or manually with `npm run prepare:assets`. It reads the pack's existing
+glTF exports from `source-assets/megakit/Exports/glTF (Godot)` and textures from
+`source-assets/megakit/Textures`. Extract the pack into `source-assets/megakit`
+before regenerating assets; the script does not unpack the ZIP.
+
+The script rebuilds `public/assets/megakit` with 36 selected buildings, roads,
+sidewalks, doors, and modular pieces, copying their binary buffers and referenced
+images. It also copies three HDR interior maps, a damage normal map, a drip/noise
+texture, and the reflection environment from `vendor-assets/babylon`.
+
+Some meshes store authored vertex-color masks in `COLOR_1`, while `COLOR_0`
+contains only white placeholder values. The script detects these cases and
+redirects `COLOR_0` to the painted accessor so the weathering shader can use it.
+This changes only the exported glTF metadata; binary geometry and color data
+remain intact, and the source files stay untouched.
+
+Finally, `manifest.json` records runtime paths, material names, referenced images,
+and color remaps. If the extracted source folders are unavailable, the script
+uses the committed prepared assets when their manifest exists.
 
 ## Commands
 
@@ -23,7 +65,7 @@ automatically. The full vendor archive remains untouched under
 npm run prepare:assets
 npm test
   npm run build
-  ```
+```
 
 ## Rendering systems
 

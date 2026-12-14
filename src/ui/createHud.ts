@@ -53,7 +53,7 @@ export function createHud(
         <span class="brand-mark">DT</span>
         <div>
           <strong>Downtown</strong>
-          <span>Material systems laboratory</span>
+          <span>Material systems</span>
         </div>
       </div>
       <div class="scene-state">
@@ -61,8 +61,12 @@ export function createHud(
         <span id="statusText">Preparing city assets</span>
       </div>
     </header>
-    <aside class="control-panel">
-      <div class="panel-kicker">Surface conditions</div>
+    <aside class="control-panel" aria-labelledby="surfacePanelTitle">
+      <div class="panel-heading">
+        <div class="panel-kicker" id="surfacePanelTitle">Surface conditions</div>
+        <button class="panel-toggle" type="button" aria-expanded="true" aria-controls="surfacePanelBody" aria-label="Collapse left panel">Collapse</button>
+      </div>
+      <div class="panel-body" id="surfacePanelBody">
       <h1>After the rain</h1>
       <p class="lede">Inspect authored wear, wet-road reflections, and view-dependent rooms in one dusk scene.</p>
 
@@ -110,6 +114,7 @@ export function createHud(
         <span>Controls</span>
         <p id="controlHint">Drag to orbit · wheel to zoom</p>
       </div>
+      </div>
     </aside>
     <aside class="interior-panel" aria-labelledby="interiorPanelTitle">
       <div class="panel-heading">
@@ -117,8 +122,12 @@ export function createHud(
           <div class="panel-kicker">Window system</div>
           <h2 id="interiorPanelTitle">Fake interior</h2>
         </div>
-        <span class="live-badge">Live</span>
+        <div class="panel-actions">
+          <span class="live-badge">Live</span>
+          <button class="panel-toggle" type="button" aria-expanded="true" aria-controls="interiorPanelBody" aria-label="Collapse right panel">Collapse</button>
+        </div>
       </div>
+      <div class="panel-body" id="interiorPanelBody">
       <p class="panel-description">Tune the selected window material. Changes apply immediately and remain independent per variant.</p>
       <label class="checkbox-control">
         <input id="environmentTextureEnabled" type="checkbox" checked />
@@ -226,6 +235,7 @@ export function createHud(
       </section>
 
       <button class="secondary-action" id="resetInterior" type="button">Reset selected variant</button>
+      </div>
     </aside>
     <footer class="telemetry">
       <span><i></i> WebGL2</span>
@@ -234,6 +244,20 @@ export function createHud(
     </footer>
   `,
   );
+
+  document.querySelectorAll<HTMLButtonElement>(".panel-toggle").forEach((button) => {
+    const body = document.getElementById(button.getAttribute("aria-controls")!)!;
+    const panel = button.closest<HTMLElement>("aside")!;
+    const side = panel.classList.contains("control-panel") ? "left" : "right";
+    button.addEventListener("click", () => {
+      const expanded = button.getAttribute("aria-expanded") !== "true";
+      button.setAttribute("aria-expanded", String(expanded));
+      button.setAttribute("aria-label", `${expanded ? "Collapse" : "Expand"} ${side} panel`);
+      button.textContent = expanded ? "Collapse" : "Expand";
+      body.hidden = !expanded;
+      panel.classList.toggle("is-collapsed", !expanded);
+    });
+  });
 
   const wetnessRange =
     document.querySelector<HTMLInputElement>("#wetnessRange")!;

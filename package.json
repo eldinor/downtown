@@ -11,12 +11,12 @@
     "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {
-    "@babylonjs/core": "9.18.0",
-    "@babylonjs/inspector": "9.18.0",
-    "@babylonjs/loaders": "9.18.0"
+    "@babylonjs/core": "9.39.0",
+    "@babylonjs/inspector": "9.39.0",
+    "@babylonjs/loaders": "9.39.0"
   },
   "devDependencies": {
     "typescript": "7.0.2",
-    "vite": "8.1.5"
+    "vite": "8.4.3"
   }
 }

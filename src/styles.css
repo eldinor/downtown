@@ -166,12 +166,15 @@ input:focus-visible {
   background: rgba(8, 14, 20, 0.84);
   box-shadow: 0 24px 80px rgba(0, 0, 0, 0.32);
   backdrop-filter: blur(22px) saturate(120%);
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100% - 114px);
+  overflow: hidden;
 }
 
 .control-panel {
-  top: 50%;
+  top: 72px;
   left: 28px;
-  transform: translateY(-46%);
 }
 
 .interior-panel {
@@ -182,6 +185,53 @@ input:focus-visible {
   flex-direction: column;
   overflow: hidden;
   padding: 20px;
+}
+
+.panel-body {
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #8b7869 transparent;
+  padding: 2px 4px 4px;
+}
+
+.panel-body[hidden] {
+  display: none;
+}
+
+.is-collapsed {
+  bottom: auto;
+}
+
+.panel-heading {
+  flex-shrink: 0;
+}
+
+.panel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.panel-toggle {
+  flex-shrink: 0;
+  min-height: 32px;
+  padding: 5px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 4px;
+  color: #f4f1e9;
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.panel-toggle:hover {
+  border-color: #e49b67;
+  color: #e49b67;
 }
 
 .panel-kicker,
@@ -344,12 +394,13 @@ input[type="range"]::-webkit-slider-thumb {
 
 .select-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
 }
 
 .select-control {
   display: grid;
+  min-width: 0;
   gap: 8px;
   color: rgba(244, 241, 233, 0.72);
   font-size: 13px;
@@ -393,7 +444,7 @@ input[type="range"]::-webkit-slider-thumb {
 
 .two-column-controls {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: 18px;
 }
 
@@ -401,6 +452,11 @@ input[type="range"]::-webkit-slider-thumb {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
+}
+
+.interior-panel .range-control span {
+  flex-wrap: wrap;
+  gap: 4px 8px;
 }
 
 .secondary-action {
@@ -519,7 +575,7 @@ input[type="range"]::-webkit-slider-thumb {
     max-height: 34vh;
     padding: 18px;
     transform: none;
-    overflow: auto;
+    overflow: hidden;
   }
 
   .interior-panel {
