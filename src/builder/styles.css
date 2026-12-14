@@ -331,23 +331,8 @@ a:focus-visible {
   gap: 10px;
 }
 
-.text-button {
-  padding: 0;
-  border: 0;
-  color: #60645e;
-  background: transparent;
-  font-size: 12px;
-  cursor: pointer;
-}
-
-.text-button:hover,
 .back-link:hover {
   color: #a64a2b;
-}
-
-.text-button:disabled {
-  cursor: wait;
-  opacity: 0.55;
 }
 
 .viewport {

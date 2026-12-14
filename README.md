@@ -1,6 +1,6 @@
 # Downtown Shader Lab
 
-Assets: [Downtown City MegaKit by Quaternius](https://quaternius.com/packs/downtowncitymegakit.html).
+Assets: [Downtown City MegaKit by Quaternius](https://quaternius.com/packs/downtowncitymegakit.html) (CC0).
 
 An interactive Babylon.js 9.39.0 test scene for the Downtown City MegaKit. It
 validates view-dependent window interiors, authored material wear, and

@@ -325,9 +325,6 @@ function createMarkup(app: HTMLDivElement): void {
             <span data-status-text>Loading modules</span>
           </div>
           <div class="footer-actions">
-            <button class="text-button" type="button" data-inspector>
-              Inspector
-            </button>
             <a class="back-link" href="/">Back</a>
           </div>
         </footer>
@@ -923,32 +920,6 @@ async function bootstrap(): Promise<void> {
       }
     });
   }
-
-  const inspectorButton =
-    document.querySelector<HTMLButtonElement>("[data-inspector]");
-  inspectorButton?.addEventListener("click", async () => {
-    inspectorButton.disabled = true;
-    try {
-      if (scene.debugLayer.isVisible()) {
-        await scene.debugLayer.hide();
-        inspectorButton.textContent = "Inspector";
-        return;
-      }
-
-      inspectorButton.textContent = "Loading…";
-      await Promise.all([
-        import("@babylonjs/core/Debug/debugLayer"),
-        import("@babylonjs/inspector"),
-      ]);
-      await scene.debugLayer.show({ embedMode: true });
-      inspectorButton.textContent = "Close inspector";
-    } catch (error) {
-      console.error("Unable to load Babylon Inspector.", error);
-      inspectorButton.textContent = "Inspector failed";
-    } finally {
-      inspectorButton.disabled = false;
-    }
-  });
 
   engine.runRenderLoop(() => scene.render());
   const resize = () => engine.resize();

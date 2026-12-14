@@ -374,17 +374,6 @@ input[type="range"]::-webkit-slider-thumb {
   letter-spacing: -0.035em;
 }
 
-.live-badge {
-  padding: 5px 8px;
-  border: 1px solid rgba(143, 201, 173, 0.3);
-  border-radius: 999px;
-  color: #a8d8c0;
-  background: rgba(143, 201, 173, 0.08);
-  font: 600 11px/1 "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-
 .panel-description {
   margin: 8px 0 14px;
   color: rgba(244, 241, 233, 0.66);

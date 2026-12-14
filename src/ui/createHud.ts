@@ -123,7 +123,6 @@ export function createHud(
           <h2 id="interiorPanelTitle">Fake interior</h2>
         </div>
         <div class="panel-actions">
-          <span class="live-badge">Live</span>
           <button class="panel-toggle" type="button" aria-expanded="true" aria-controls="interiorPanelBody" aria-label="Collapse right panel">Collapse</button>
         </div>
       </div>
