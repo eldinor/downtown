@@ -156,7 +156,7 @@ const columnAssets: Record<
     top: "Trim_Column_Top",
   },
 };
-const modelRoot = "/assets/megakit/models";
+const modelRoot = "./assets/megakit/models";
 const bayWidth = 2;
 const bayCount = 4;
 
@@ -325,7 +325,7 @@ function createMarkup(app: HTMLDivElement): void {
             <span data-status-text>Loading modules</span>
           </div>
           <div class="footer-actions">
-            <a class="back-link" href="/">Back</a>
+            <a class="back-link" href="./">Back</a>
           </div>
         </footer>
       </aside>
@@ -427,7 +427,7 @@ async function bootstrap(): Promise<void> {
   scene.clearColor = new Color4(0.12, 0.14, 0.12, 1);
   scene.ambientColor = new Color3(0.35, 0.35, 0.32);
   scene.environmentTexture = CubeTexture.CreateFromPrefilteredData(
-    "/assets/megakit/textures/environmentSpecular.env",
+    "./assets/megakit/textures/environmentSpecular.env",
     scene,
   );
 

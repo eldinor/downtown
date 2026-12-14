@@ -44,8 +44,8 @@ import {
 } from "../weather/SurfaceWeatheringPlugin";
 import { getWeatherProfile } from "../weather/weatherProfiles";
 
-const modelRoot = "/assets/megakit/models";
-const textureRoot = "/assets/megakit/textures";
+const modelRoot = "./assets/megakit/models";
+const textureRoot = "./assets/megakit/textures";
 
 interface SceneResources {
   scene: Scene;
@@ -700,7 +700,7 @@ export async function createScene(engine: Engine): Promise<SceneResources> {
     sidewalkNoCurb,
   ] =
     await Promise.all([
-    fetch("/assets/megakit/manifest.json").then(
+    fetch("./assets/megakit/manifest.json").then(
       (response) => response.json() as Promise<PreparedAssetManifest>,
     ),
     registry.load(
